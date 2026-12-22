@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lane Alves • Estética e Massoterapia | Aruana, Aracaju - SE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Cormorant Garamond', 'serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50:  '#FCFBF8',
+                            100: '#F7F3ED',
+                            200: '#ECE5DA',
+                            300: '#DFD5C5',
+                        },
+                        espresso: {
+                            950: '#1D1916',
+                            900: '#2A2420',
+                            700: '#574E47',
+                            500: '#82776E',
+                        },
+                        lanepink: {
+                            50:  '#FDF2F5',
+                            100: '#FAE3EA',
+                            300: '#F2A3B6',
+                            400: '#EC6E8A',
+                            500: '#D95373',
+                            600: '#B83D5B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root { --lane-accent: #D95373; }
+        html, body { overflow-x: hidden; max-width: 100vw; background-color: #FCFBF8; color: #1D1916; }
+        .editorial-card {
+            background: #FFFFFF;
+            border: 1px solid #ECE5DA;
+            box-shadow: 0 12px 32px -18px rgba(29, 25, 22, 0.12);
+        }
+        .accent-text { color: var(--lane-accent) !important; }
+        .accent-bg { background-color: var(--lane-accent) !important; }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Barra Institucional Superior -->
+    <div class="bg-espresso-950 text-cream-100 text-[11px] py-2 px-4 border-b border-white/10">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-2 text-center">
+            <span class="flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full accent-bg"></span>
+                <span id="top-address-label">Aruana, Aracaju - SE • Atendimento com hora marcada</span>
+            </span>
+            <span id="top-hours-label" class="text-cream-300 hidden sm:inline">Seg–Sex 09h às 19h • Sáb 09h às 13h</span>
+        </div>
+    </div>
+
+    <!-- Cabeçalho Empresarial -->
+    <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-cream-200 px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto py-3 flex items-center justify-between gap-4">
+            <a href="#inicio" class="flex items-center gap-3 shrink-0">
+                <div class="w-11 h-11 rounded-full bg-white border border-lanepink-300/80 overflow-hidden flex items-center justify-center shadow-sm">
+                    <img id="site-logo-img" src="./logo.png" alt="Logo Lane Alves" class="w-full h-full object-contain p-0.5" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <span class="hidden w-full h-full items-center justify-center font-display font-bold accent-text text-lg">LA</span>
+                </div>
+                <div>
+                    <span id="hdr-brand-name" class="font-display font-bold text-xl text-espresso-950 block leading-none tracking-tight">Lane Alves</span>
+                    <span id="hdr-brand-sub" class="text-[10px] text-espresso-500 font-medium uppercase tracking-[0.2em]">Estética e Massoterapia</span>
+                </div>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-7 text-xs font-medium text-espresso-700">
+                <a href="#diferenciais" class="hover:text-lanepink-500 transition-colors">Diferenciais</a>
+                <a href="#tratamentos" class="hover:text-lanepink-500 transition-colors">Tratamentos</a>
+                <a href="#como-funciona" class="hover:text-lanepink-500 transition-colors">Como Funciona</a>
+                <a href="#pre-avaliacao" class="hover:text-lanepink-500 transition-colors">Pré-avaliação</a>
+                <a href="#sobre" class="hover:text-lanepink-500 transition-colors">A Clínica</a>
+                <a href="#duvidas" class="hover:text-lanepink-500 transition-colors">Dúvidas</a>
+            </nav>
+
+            <button onclick="openBookingModal('Avaliação Personalizada')" class="px-5 py-2.5 rounded-full bg-espresso-950 hover:bg-lanepink-500 text-white text-xs font-semibold shadow-sm transition-all cursor-pointer shrink-0 flex items-center gap-2">
+                <i data-lucide="calendar-check" class="w-3.5 h-3.5 text-lanepink-300"></i>
+                <span>Agendar</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="inicio" class="pt-12 sm:pt-16 pb-16 bg-gradient-to-b from-cream-50 via-cream-100/60 to-cream-50 border-b border-cream-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-6 space-y-6">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-cream-200 text-espresso-700 text-[11px] font-medium shadow-sm">
+                    <span class="accent-text font-bold">★ 4.9</span>
+                    <span class="text-cream-300">|</span>
+                    <span>Clínica de Estética & Massoterapia</span>
+                </div>
+
+                <h1 class="font-display font-semibold text-5xl sm:text-6xl text-espresso-950 leading-[1.04] tracking-tight">
+                    Cuidado natural, <span class="italic accent-text">técnica precisa</span> e bem-estar real.
+                </h1>
+
+                <p id="hero-desc-text" class="text-espresso-700 text-sm sm:text-base max-w-lg leading-relaxed">
+                    Protocolos personalizados de massoterapia e estética facial e corporal em Aruana — pensados para aliviar tensões, renovar sua pele e valorizar sua autoestima.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                    <button onclick="openBookingModal('Avaliação Personalizada')" class="px-7 py-3.5 rounded-full bg-espresso-950 hover:bg-lanepink-500 text-white font-semibold text-xs sm:text-sm flex items-center gap-2 shadow-md transition-all cursor-pointer">
+                        <span>Agendar minha avaliação</span>
+                        <span>→</span>
+                    </button>
+                    <a href="#pre-avaliacao" class="px-6 py-3.5 rounded-full bg-white hover:bg-lanepink-50 text-espresso-950 border border-cream-300 font-semibold text-xs sm:text-sm transition-all">
+                        Fazer pré-avaliação (1 min)
+                    </a>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-5 text-[11px] text-espresso-500 pt-2">
+                    <span class="flex items-center gap-1.5"><i data-lucide="shield-check" class="w-3.5 h-3.5 accent-text"></i> Biossegurança rigorosa</span>
+                    <span class="flex items-center gap-1.5"><i data-lucide="credit-card" class="w-3.5 h-3.5 accent-text"></i> Pix, Crédito e Débito</span>
+                </div>
+            </div>
+
+            <!-- Foto Principal -->
+            <div class="lg:col-span-6">
+                <div class="relative rounded-[2rem] overflow-hidden bg-cream-200 aspect-[4/3] shadow-xl border border-white">
+                    <img id="hero-photo-img" src="./lane.jpg" alt="Lane Alves Estética e Massoterapia" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1000&q=80'">
+                    <div class="absolute bottom-4 left-4 right-4 sm:right-auto bg-white/95 backdrop-blur-md border border-cream-200 rounded-2xl px-4 py-3 shadow-lg flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-lanepink-50 accent-text flex items-center justify-center shrink-0">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-espresso-950 block leading-tight">Atendimento Exclusivo</span>
+                            <span class="text-[11px] text-espresso-500">Pré-avaliação personalizada inclusa</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAIXA DE DIFERENCIAIS -->
+    <section id="diferenciais" class="py-12 bg-white border-b border-cream-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-cream-50 border border-cream-200">
+                <div class="w-10 h-10 rounded-xl bg-espresso-950 text-lanepink-300 flex items-center justify-center shrink-0">
+                    <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-xs text-espresso-950">Pré-Avaliação Técnica</h3>
+                    <p class="text-[11px] text-espresso-500 mt-0.5 leading-relaxed">Cada protocolo é escolhido conforme seus objetivos e saúde.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-cream-50 border border-cream-200">
+                <div class="w-10 h-10 rounded-xl bg-lanepink-50 accent-text flex items-center justify-center shrink-0">
+                    <i data-lucide="clock" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-xs text-espresso-950">Hora Marcada</h3>
+                    <p class="text-[11px] text-espresso-500 mt-0.5 leading-relaxed">Pontualidade e atendimento reservado sem filas ou pressa.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-cream-50 border border-cream-200">
+                <div class="w-10 h-10 rounded-xl bg-lanepink-50 accent-text flex items-center justify-center shrink-0">
+                    <i data-lucide="shield-check" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-xs text-espresso-950">Biossegurança</h3>
+                    <p class="text-[11px] text-espresso-500 mt-0.5 leading-relaxed">Ambiente higienizado, descartáveis e produtos selecionados.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-cream-50 border border-cream-200">
+                <div class="w-10 h-10 rounded-xl bg-espresso-950 text-lanepink-300 flex items-center justify-center shrink-0">
+                    <i data-lucide="credit-card" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-xs text-espresso-950">Pagamento Facilitado</h3>
+                    <p class="text-[11px] text-espresso-500 mt-0.5 leading-relaxed">Pix, Cartão de Crédito ou Cartão de Débito à sua escolha.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU DE PROTOCOLOS -->
+    <section id="tratamentos" class="py-16 sm:py-20 bg-cream-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-10">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-[0.22em] accent-text">Menu de Protocolos</span>
+                    <h2 class="font-display font-semibold text-4xl sm:text-5xl text-espresso-950 mt-1">
+                        Tratamentos desenhados para sua <span class="italic">beleza natural</span>
+                    </h2>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterTreatments('todos')" id="flt-todos" class="px-4 py-2 rounded-full text-xs font-semibold bg-espresso-950 text-white cursor-pointer transition-all">Todos</button>
+                    <button onclick="filterTreatments('Corporal')" id="flt-Corporal" class="px-4 py-2 rounded-full text-xs font-semibold bg-white text-espresso-700 border border-cream-300 hover:border-lanepink-400 cursor-pointer transition-all">Corporal</button>
+                    <button onclick="filterTreatments('Facial')" id="flt-Facial" class="px-4 py-2 rounded-full text-xs font-semibold bg-white text-espresso-700 border border-cream-300 hover:border-lanepink-400 cursor-pointer transition-all">Facial</button>
+                </div>
+            </div>
+
+            <div id="treatments-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section id="como-funciona" class="py-16 bg-white border-t border-cream-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-[10px] font-bold uppercase tracking-[0.22em] accent-text">Jornada da Cliente</span>
+                <h2 class="font-display font-semibold text-4xl text-espresso-950 mt-1">Como funciona seu atendimento</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-cream-50 border border-cream-200 rounded-3xl p-6 space-y-2.5">
+                    <span class="w-9 h-9 rounded-full bg-espresso-950 text-lanepink-300 font-display font-bold text-sm flex items-center justify-center">01</span>
+                    <h3 class="font-bold text-sm text-espresso-950">Escolha o Tratamento</h3>
+                    <p class="text-xs text-espresso-500 leading-relaxed">Explore nosso menu corporal e facial e veja qual protocolo combina com você.</p>
+                </div>
+                <div class="bg-cream-50 border border-cream-200 rounded-3xl p-6 space-y-2.5">
+                    <span class="w-9 h-9 rounded-full accent-bg text-white font-display font-bold text-sm flex items-center justify-center">02</span>
+                    <h3 class="font-bold text-sm text-espresso-950">Pré-Avaliação Online</h3>
+                    <p class="text-xs text-espresso-500 leading-relaxed">Responda 3 perguntas rápidas para garantir segurança e personalização.</p>
+                </div>
+                <div class="bg-cream-50 border border-cream-200 rounded-3xl p-6 space-y-2.5">
+                    <span class="w-9 h-9 rounded-full bg-espresso-950 text-lanepink-300 font-display font-bold text-sm flex items-center justify-center">03</span>
+                    <h3 class="font-bold text-sm text-espresso-950">Horário & Pagamento</h3>
+                    <p class="text-xs text-espresso-500 leading-relaxed">Selecione o melhor dia, turno, horário e forma de pagamento desejada.</p>
+                </div>
+                <div class="bg-cream-50 border border-cream-200 rounded-3xl p-6 space-y-2.5">
+                    <span class="w-9 h-9 rounded-full accent-bg text-white font-display font-bold text-sm flex items-center justify-center">✓</span>
+                    <h3 class="font-bold text-sm text-espresso-950">Confirmação no WhatsApp</h3>
+                    <p class="text-xs text-espresso-500 leading-relaxed">Seu pedido chega completo e organizado diretamente para a Lane confirmar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRÉ-AVALIAÇÃO ONLINE -->
+    <section id="pre-avaliacao" class="py-16 bg-cream-100/70 border-y border-cream-200">
+        <div class="max-w-3xl mx-auto px-4 sm:px-8">
+            <div class="text-center mb-8">
+                <span class="text-[10px] font-bold uppercase tracking-[0.22em] accent-text">Pré-Avaliação Online</span>
+                <h2 class="font-display font-semibold text-4xl text-espresso-950 mt-1">Descubra o protocolo ideal para você</h2>
+                <p class="text-xs sm:text-sm text-espresso-700 mt-1.5">Responda 3 perguntas rápidas e siga direto para escolher o melhor dia e horário.</p>
+            </div>
+
+            <div class="editorial-card rounded-3xl p-6 sm:p-9 space-y-6">
+                <div>
+                    <div class="flex justify-between text-[10px] font-bold uppercase tracking-wider text-espresso-500 mb-2">
+                        <span id="quiz-step-label">Passo 1 de 3</span>
+                        <span id="quiz-pct-label">33%</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-cream-200 rounded-full overflow-hidden">
+                        <div id="quiz-progress-bar" class="h-full accent-bg transition-all duration-300" style="width: 33%;"></div>
+                    </div>
+                </div>
+                <div id="quiz-content" class="space-y-4"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE A CLÍNICA -->
+    <section id="sobre" class="py-16 sm:py-20 bg-cream-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-5 flex justify-center">
+                <div class="w-72 sm:w-80 aspect-[4/5] rounded-[2rem] overflow-hidden bg-white border border-cream-300 shadow-lg">
+                    <img id="about-photo-img" src="./logo.png" alt="Lane Alves Estética" class="w-full h-full object-contain p-6" onerror="this.src='https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=800&q=80'">
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-5">
+                <span class="text-[10px] font-bold uppercase tracking-[0.22em] accent-text">Direção & Cuidado</span>
+                <h2 class="font-display font-semibold text-4xl sm:text-5xl text-espresso-950 leading-tight">
+                    Cuidado acolhedor, olhar atento e <span class="italic">técnica aplicada.</span>
+                </h2>
+                <p id="about-body-text" class="text-sm text-espresso-700 leading-relaxed">
+                    À frente da Lane Alves Estética e Massoterapia, cada atendimento é conduzido com escuta atenta, planejamento individualizado e foco em resultados que respeitam o ritmo do seu corpo e da sua pele.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                    <div class="bg-white border border-cream-200 rounded-2xl p-4">
+                        <span class="text-xs font-bold text-espresso-950 block mb-1">Avaliação sem pressa</span>
+                        <p class="text-[11px] text-espresso-700 leading-relaxed">Análise cuidadosa sobre indicações, objetivos e segurança antes de iniciar.</p>
+                    </div>
+                    <div class="bg-white border border-cream-200 rounded-2xl p-4">
+                        <span class="text-xs font-bold text-espresso-950 block mb-1">Ambiente reservado</span>
+                        <p class="text-[11px] text-espresso-700 leading-relaxed">Espaço climatizado, confortável e preparado para o seu descanso em Aruana.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS (DINÂMICO) -->
+    <section class="py-16 bg-white border-t border-cream-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+            <div class="text-center mb-10">
+                <span class="text-[10px] font-bold uppercase tracking-[0.22em] accent-text">Experiências Reais</span>
+                <h2 class="font-display font-semibold text-4xl text-espresso-950 mt-1">O que nossas clientes dizem</h2>
+            </div>
+            <div id="testimonials-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- FAQ (DINÂMICO) -->
+    <section id="duvidas" class="py-16 bg-cream-50 border-t border-cream-200">
+        <div class="max-w-3xl mx-auto px-4 sm:px-8">
+            <div class="text-center mb-8">
+                <span class="text-[10px] font-bold uppercase tracking-[0.22em] accent-text">Tire suas dúvidas</span>
+                <h2 class="font-display font-semibold text-4xl text-espresso-950 mt-1">Perguntas frequentes</h2>
+            </div>
+            <div id="faq-list" class="space-y-3"></div>
+        </div>
+    </section>
+
+    <!-- RODAPÉ INSTITUCIONAL -->
+    <footer id="horarios" class="bg-espresso-950 text-cream-100 py-14 px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start pb-10 border-b border-white/10">
+            <div class="lg:col-span-6 space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-full bg-white flex items-center justify-center overflow-hidden">
+                        <img id="footer-logo-img" src="./logo.png" alt="Logo Lane Alves" class="w-full h-full object-contain p-0.5" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <span class="hidden font-display font-bold accent-text">LA</span>
+                    </div>
+                    <div>
+                        <span id="ftr-brand-name" class="font-display font-bold text-2xl block leading-none">Lane Alves</span>
+                        <span id="ftr-brand-sub" class="text-[10px] uppercase tracking-[0.2em] text-lanepink-300">Estética e Massoterapia</span>
+                    </div>
+                </div>
+                <p id="ftr-address-text" class="text-xs text-cream-300 max-w-md leading-relaxed">
+                    Rua Cantor Ismar Barreto Doria, nº 154 — Aruana, Aracaju - SE • CEP 49000-504.
+                </p>
+                <div class="flex flex-wrap gap-3 pt-2">
+                    <button onclick="openBookingModal('Avaliação Personalizada')" class="px-5 py-2.5 rounded-full accent-bg text-white text-xs font-semibold cursor-pointer transition-all">
+                        Agendar horário
+                    </button>
+                    <a id="ftr-maps-link" href="https://www.google.com/maps/search/?api=1&query=Rua+Cantor+Ismar+Barreto+Doria+154+Aruana+Aracaju+SE" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-all">
+                        Ver no Mapa
+                    </a>
+                    <a id="ftr-insta-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-all">
+                        Instagram
+                    </a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-6 bg-white/5 border border-white/10 rounded-3xl p-6 space-y-2.5 text-xs">
+                <div class="flex items-center justify-between pb-2 border-b border-white/10">
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-cream-200">Horário de Atendimento</span>
+                    <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">● Hora marcada</span>
+                </div>
+                <div class="flex justify-between"><span>Segunda-feira</span><span class="text-cream-300">09:00 às 19:00</span></div>
+                <div class="flex justify-between"><span>Terça-feira</span><span class="text-cream-300">09:00 às 19:00</span></div>
+                <div class="flex justify-between"><span>Quarta-feira</span><span class="text-cream-300">09:00 às 19:00</span></div>
+                <div class="flex justify-between"><span>Quinta-feira</span><span class="text-cream-300">09:00 às 19:00</span></div>
+                <div class="flex justify-between"><span>Sexta-feira</span><span class="text-cream-300">09:00 às 19:00</span></div>
+                <div class="flex justify-between"><span>Sábado</span><span class="text-cream-300">09:00 às 13:00</span></div>
+                <div class="flex justify-between text-cream-300/60"><span>Domingo</span><span>Fechado</span></div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto pt-6 text-center text-[11px] text-cream-300/60">
+            © 2026 Lane Alves • Estética e Massoterapia — Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <!-- MODAL DE AGENDAMENTO -->
+    <div id="booking-modal" class="hidden fixed inset-0 z-50 bg-espresso-950/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-cream-50 border border-cream-200 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-5 my-6 max-h-[92vh] overflow-y-auto">
+            <div class="flex items-start justify-between border-b border-cream-200 pb-4">
+                <div>
+                    <h3 class="font-display font-bold text-3xl text-espresso-950 leading-none">Agendar avaliação</h3>
+                    <p class="text-xs text-espresso-500 mt-1">Escolha o dia, turno e horário de preferência.</p>
+                </div>
+                <button onclick="closeBookingModal()" class="w-9 h-9 rounded-full bg-cream-200 hover:bg-cream-300 text-espresso-950 flex items-center justify-center cursor-pointer">✕</button>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="text-[11px] font-bold text-espresso-700 block mb-1">Procedimento de interesse</label>
+                    <select id="bk-service" class="w-full bg-white border border-cream-300 rounded-xl px-3.5 py-2.5 text-sm"></select>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="text-[11px] font-bold text-espresso-700 block mb-1">Nome completo *</label>
+                        <input type="text" id="bk-name" placeholder="Ex: Maria Paula" class="w-full bg-white border border-cream-300 rounded-xl px-3.5 py-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="text-[11px] font-bold text-espresso-700 block mb-1">WhatsApp *</label>
+                        <input type="tel" id="bk-phone" placeholder="(79) 99999-9999" class="w-full bg-white border border-cream-300 rounded-xl px-3.5 py-2.5 text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="text-[11px] font-bold text-espresso-700 block mb-1.5">Melhor dia (opcional)</label>
+                    <div id="bk-days-row" class="flex flex-wrap gap-1.5"></div>
+                </div>
+
+                <div>
+                    <label class="text-[11px] font-bold text-espresso-700 block mb-1.5">Melhor turno para atendimento</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" onclick="selectShift('Manhã')" id="shift-Manhã" class="py-2 rounded-xl border border-espresso-950 bg-espresso-950 text-white text-xs font-semibold cursor-pointer">Manhã<span class="block text-[10px] opacity-75">09h–12h30</span></button>
+                        <button type="button" onclick="selectShift('Tarde')" id="shift-Tarde" class="py-2 rounded-xl border border-cream-300 bg-white text-espresso-700 text-xs font-semibold cursor-pointer">Tarde<span class="block text-[10px] opacity-75">13h–19h</span></button>
+                        <button type="button" onclick="selectShift('Sábado')" id="shift-Sábado" class="py-2 rounded-xl border border-cream-300 bg-white text-espresso-700 text-xs font-semibold cursor-pointer">Sábado<span class="block text-[10px] opacity-75">09h–13h</span></button>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex justify-between items-center mb-1.5">
+                        <label class="text-[11px] font-bold text-espresso-700">Horário desejado</label>
+                        <span id="bk-selected-time-label" class="text-[11px] font-semibold accent-text">Qualquer horário</span>
+                    </div>
+                    <div id="bk-times-grid" class="grid grid-cols-4 gap-2"></div>
+                </div>
+
+                <div>
+                    <label class="text-[11px] font-bold text-espresso-700 block mb-1.5">Forma de pagamento</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="bk-payment" value="Pix" checked onchange="togglePixInfo()" class="peer sr-only">
+                            <div class="py-2.5 rounded-xl border border-cream-300 bg-white text-center text-xs font-semibold peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 transition-all">Pix</div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="bk-payment" value="Cartão de Crédito" onchange="togglePixInfo()" class="peer sr-only">
+                            <div class="py-2.5 rounded-xl border border-cream-300 bg-white text-center text-xs font-semibold peer-checked:bg-lanepink-500 peer-checked:text-white peer-checked:border-lanepink-500 transition-all">Crédito</div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="bk-payment" value="Cartão de Débito" onchange="togglePixInfo()" class="peer sr-only">
+                            <div class="py-2.5 rounded-xl border border-cream-300 bg-white text-center text-xs font-semibold peer-checked:bg-espresso-950 peer-checked:text-white peer-checked:border-espresso-950 transition-all">Débito</div>
+                        </label>
+                    </div>
+                    <div id="bk-pix-box" class="mt-2 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] text-emerald-800">
+                        <strong>Chave Pix:</strong> <span id="bk-pix-key-text">A enviar no WhatsApp</span>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="text-[11px] font-bold text-espresso-700 block mb-1">Observação (opcional)</label>
+                    <textarea id="bk-obs" rows="2" placeholder="Conte rapidinho se é sua primeira vez ou alguma dúvida..." class="w-full bg-white border border-cream-300 rounded-xl px-3.5 py-2 text-xs"></textarea>
+                </div>
+
+                <button onclick="confirmBooking()" class="w-full py-3.5 rounded-full bg-espresso-950 hover:bg-lanepink-500 text-white font-semibold text-sm shadow-md cursor-pointer transition-all">
+                    Confirmar pedido de horário
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botão Flutuante WhatsApp -->
+    <a id="wa-float-btn" href="#" target="_blank" rel="noopener noreferrer"
+       class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-xl flex items-center justify-center transition-transform hover:scale-105"
+       title="Falar no WhatsApp">
+        <i data-lucide="message-circle" class="w-6 h-6"></i>
+    </a>
+
+    <script>
+        const CONFIG_KEY = "lane_site_config_v2";
+        const MEDIA_KEY  = "lane_site_media_v1";
+
+        const defaultConfig = {
+            brandName: "Lane Alves",
+            brandSub: "Estética e Massoterapia",
+            whatsapp: "5579988450258",
+            pixKey: "A enviar no WhatsApp",
+            promoBanner: "Aruana, Aracaju - SE • Atendimento com hora marcada",
+            instagram: "",
+            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Rua+Cantor+Ismar+Barreto+Doria+154+Aruana+Aracaju+SE",
+            accentColor: "#D95373",
+            clientBg: "#FCFBF8",
+            clientDark: "#1D1916",
+            address: "Rua Cantor Ismar Barreto Doria, nº 154 — Aruana, Aracaju - SE • CEP 49000-504",
+            hoursShort: "Seg–Sex 09h às 19h • Sáb 09h às 13h",
+            heroDesc: "Protocolos personalizados de massoterapia e estética facial e corporal em Aruana — pensados para aliviar tensões, renovar sua pele e valorizar sua autoestima.",
+            aboutText: "À frente da Lane Alves Estética e Massoterapia, cada atendimento é conduzido com escuta atenta, planejamento individualizado e foco em resultados que respeitam o ritmo do seu corpo e da sua pele.",
+            services: [
+                { id: 'relaxante', category: 'Corporal', title: 'Massagem Relaxante', duration: '60 min', price: '', desc: 'Movimentos suaves e profundos que aliviam tensões musculares, estresse e promovem descanso imediato.', photoKey: 'relaxante', defaultPhoto: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=700&q=80' },
+                { id: 'modeladora', category: 'Corporal', title: 'Massagem Modeladora', duration: '60 min', price: '', desc: 'Manobras firmes e ritmadas para auxiliar na redução de medidas, contorno corporal e melhora da celulite.', photoKey: 'modeladora', defaultPhoto: 'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=700&q=80' },
+                { id: 'drenagem', category: 'Corporal', title: 'Drenagem Linfática', duration: '60 min', price: '', desc: 'Técnica delicada que reduz o inchaço, elimina retenção de líquidos e traz sensação de corpo mais leve.', photoKey: 'drenagem', defaultPhoto: 'https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&w=700&q=80' },
+                { id: 'limpeza', category: 'Facial', title: 'Limpeza de Pele', duration: '60–90 min', price: '', desc: 'Protocolo completo para remoção de cravos e impurezas, controle de oleosidade e renovação do viço facial.', photoKey: 'limpeza', defaultPhoto: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=700&q=80' }
+            ],
+            testimonials: [
+                { author: 'Camila R., Aruana', text: 'A massagem relaxante da Lane é maravilhosa! Ambiente super calmo e saí renovada. Já virou meu momento favorito.' },
+                { author: 'Beatriz M., Aracaju', text: 'Fiz drenagem linfática e senti diferença logo na primeira sessão. Atendimento muito cuidadoso e pontual.' },
+                { author: 'Fernanda L., Atalaia', text: 'A pré-avaliação pelo site e a praticidade de escolher o horário certinho antes de ir para o WhatsApp facilitaram muito.' }
+            ],
+            faqs: [
+                { q: 'Preciso passar por pré-avaliação antes de fazer o procedimento?', a: 'Sim! Ela é rápida e garante que o atendimento seja 100% seguro e adequado ao seu objetivo e saúde.' },
+                { q: 'Quais formas de pagamento vocês aceitam?', a: 'Aceitamos Pix, Cartão de Crédito e Cartão de Débito. Você escolhe a preferência na hora de agendar.' },
+                { q: 'Qual o horário de funcionamento?', a: 'Segunda a sexta das 09h às 19h e aos sábados das 09h às 13h, sempre com hora marcada.' }
+            ],
+            schedule: {
+                'Manhã':  ['09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '12:30'],
+                'Tarde':  ['13:00', '13:30', '14:00', '14:30', '15:00', '15:30', '16:00', '16:30', '17:00', '17:30', '18:00', '18:30'],
+                'Sábado': ['09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '12:30']
+            }
+        };
+
+        let siteConfig = JSON.parse(JSON.stringify(defaultConfig));
+        let savedMedia = {};
+
+        try {
+            const c = JSON.parse(localStorage.getItem(CONFIG_KEY) || 'null');
+            if (c) siteConfig = { ...defaultConfig, ...c };
+        } catch (e) {}
+        try { savedMedia = JSON.parse(localStorage.getItem(MEDIA_KEY) || '{}'); } catch (e) {}
+
+        function applyConfigAndMedia() {
+            if (siteConfig.accentColor) {
+                document.documentElement.style.setProperty('--lane-accent', siteConfig.accentColor);
+            }
+            if (siteConfig.clientBg) document.body.style.backgroundColor = siteConfig.clientBg;
+            if (siteConfig.clientDark) document.body.style.color = siteConfig.clientDark;
+
+            if (siteConfig.promoBanner) {
+                document.getElementById('top-address-label').textContent = siteConfig.promoBanner;
+            }
+            document.getElementById('hdr-brand-name').textContent = siteConfig.brandName || 'Lane Alves';
+            document.getElementById('hdr-brand-sub').textContent = siteConfig.brandSub || 'Estética e Massoterapia';
+            document.getElementById('ftr-brand-name').textContent = siteConfig.brandName || 'Lane Alves';
+            document.getElementById('ftr-brand-sub').textContent = siteConfig.brandSub || 'Estética e Massoterapia';
+            document.getElementById('top-hours-label').textContent = siteConfig.hoursShort || '';
+            document.getElementById('hero-desc-text').textContent = siteConfig.heroDesc || '';
+            document.getElementById('about-body-text').textContent = siteConfig.aboutText || '';
+            document.getElementById('ftr-address-text').textContent = siteConfig.address || '';
+            document.getElementById('bk-pix-key-text').textContent = siteConfig.pixKey || 'A enviar no WhatsApp';
+
+            if (siteConfig.mapsUrl) document.getElementById('ftr-maps-link').href = siteConfig.mapsUrl;
+            const instaEl = document.getElementById('ftr-insta-link');
+            if (siteConfig.instagram) {
+                const ig = siteConfig.instagram.startsWith('http')
+                    ? siteConfig.instagram
+                    : `https://instagram.com/${siteConfig.instagram.replace('@', '')}`;
+                instaEl.href = ig;
+                instaEl.classList.remove('hidden');
+            }
+
+            const waFloat = document.getElementById('wa-float-btn');
+            if (waFloat && siteConfig.whatsapp) {
+                waFloat.href = `https://api.whatsapp.com/send?phone=${siteConfig.whatsapp}&text=${encodeURIComponent('Olá! Vim pelo site e gostaria de mais informações.')}`;
+            }
+
+            if (savedMedia.logo) {
+                ['site-logo-img', 'about-photo-img', 'footer-logo-img'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) { el.src = savedMedia.logo; el.style.display = 'block'; }
+                });
+            }
+            if (savedMedia.about) document.getElementById('about-photo-img').src = savedMedia.about;
+            if (savedMedia.hero) document.getElementById('hero-photo-img').src = savedMedia.hero;
+
+            const sel = document.getElementById('bk-service');
+            sel.innerHTML = `<option value="Avaliação Personalizada">Avaliação Personalizada</option>` +
+                siteConfig.services.map(s => `<option value="${s.title}">${s.title}${s.price ? ' — ' + s.price : ''}</option>`).join('');
+
+            // Depoimentos dinâmicos
+            const tList = siteConfig.testimonials || defaultConfig.testimonials;
+            document.getElementById('testimonials-grid').innerHTML = tList.map(t => `
+                <div class="bg-cream-50 border border-cream-200 rounded-3xl p-6 space-y-3">
+                    <div class="accent-text text-xs tracking-widest">★★★★★</div>
+                    <p class="text-xs text-espresso-700 leading-relaxed italic">"${t.text}"</p>
+                    <span class="text-[11px] font-semibold text-espresso-500 block">— ${t.author}</span>
+                </div>`).join('');
+
+            // FAQ dinâmico
+            const fList = siteConfig.faqs || defaultConfig.faqs;
+            document.getElementById('faq-list').innerHTML = fList.map((f, idx) => `
+                <details class="editorial-card rounded-2xl p-5" ${idx === 0 ? 'open' : ''}>
+                    <summary class="text-sm font-semibold text-espresso-950 cursor-pointer flex justify-between items-center">
+                        <span>${f.q}</span>
+                        <span class="accent-text text-lg leading-none">+</span>
+                    </summary>
+                    <p class="text-xs text-espresso-700 mt-2.5 leading-relaxed">${f.a}</p>
+                </details>`).join('');
+        }
+
+        function togglePixInfo() {
+            const pay = (document.querySelector('input[name="bk-payment"]:checked') || {}).value;
+            document.getElementById('bk-pix-box').classList.toggle('hidden', pay !== 'Pix');
+        }
+
+        function filterTreatments(cat) {
+            ['todos', 'Corporal', 'Facial'].forEach(k => {
+                const b = document.getElementById(`flt-${k}`);
+                if (!b) return;
+                b.className = k === cat
+                    ? 'px-4 py-2 rounded-full text-xs font-semibold bg-espresso-950 text-white cursor-pointer transition-all'
+                    : 'px-4 py-2 rounded-full text-xs font-semibold bg-white text-espresso-700 border border-cream-300 hover:border-lanepink-400 cursor-pointer transition-all';
+            });
+            const list = cat === 'todos' ? siteConfig.services : siteConfig.services.filter(t => t.category === cat);
+            document.getElementById('treatments-grid').innerHTML = list.map(t => `
+                <div class="editorial-card rounded-3xl overflow-hidden flex flex-col justify-between group">
+                    <div>
+                        <div class="relative aspect-[4/3] bg-cream-200 overflow-hidden">
+                            <img src="${savedMedia[t.photoKey] || t.defaultPhoto}" alt="${t.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <span class="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider bg-white/95 text-espresso-950 px-2.5 py-1 rounded-full">${t.category}</span>
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <h3 class="font-display font-bold text-2xl text-espresso-950 leading-tight">${t.title}</h3>
+                            <p class="text-xs text-espresso-700 leading-relaxed">${t.desc}</p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-2 flex items-center justify-between border-t border-cream-100">
+                        <div>
+                            <span class="text-[11px] font-medium text-espresso-500 block">Sessão • ${t.duration}</span>
+                            ${t.price ? `<span class="text-xs font-bold accent-text">${t.price}</span>` : ''}
+                        </div>
+                        <button onclick="openBookingModal('${t.title}')" class="px-4 py-1.5 rounded-full bg-cream-100 hover:bg-espresso-950 text-espresso-950 hover:text-white text-xs font-semibold cursor-pointer transition-all">
+                            Agendar
+                        </button>
+                    </div>
+                </div>`).join('');
+        }
+
+        const quizSteps = [
+            { q: 'O que você mais deseja melhorar hoje?', key: 'objetivo', opts: ['Aliviar estresse e dores musculares', 'Reduzir inchaço e retenção de líquidos', 'Modelar medidas e contorno corporal', 'Renovar a pele e remover cravos'] },
+            { q: 'Possui alguma alergia ou sensibilidade?', key: 'alergia', opts: ['Não possuo alergias', 'Sim, vou informar no agendamento'] },
+            { q: 'Está gestante ou no pós-operatório?', key: 'gestante', opts: ['Não', 'Sim, gestante', 'Sim, pós-operatório'] }
+        ];
+        let quizIdx = 0;
+        let quizAnswers = {};
+
+        function renderQuiz() {
+            const step = quizSteps[quizIdx];
+            const pct = Math.round(((quizIdx + 1) / quizSteps.length) * 100);
+            document.getElementById('quiz-step-label').textContent = `Passo ${quizIdx + 1} de ${quizSteps.length}`;
+            document.getElementById('quiz-pct-label').textContent = `${pct}%`;
+            document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
+            document.getElementById('quiz-content').innerHTML = `
+                <h3 class="font-display font-semibold text-2xl text-espresso-950">${step.q}</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                    ${step.opts.map(o => `<button onclick="answerQuiz('${step.key}', '${o}')" class="p-4 rounded-2xl border border-cream-200 bg-cream-50 hover:border-lanepink-400 hover:bg-lanepink-50 text-left text-xs font-semibold text-espresso-950 cursor-pointer transition-all">${o}</button>`).join('')}
+                </div>`;
+        }
+
+        function answerQuiz(key, val) {
+            quizAnswers[key] = val;
+            if (quizIdx < quizSteps.length - 1) {
+                quizIdx++;
+                renderQuiz();
+            } else {
+                const mapRec = {
+                    'Aliviar estresse e dores musculares': 'Massagem Relaxante',
+                    'Reduzir inchaço e retenção de líquidos': 'Drenagem Linfática',
+                    'Modelar medidas e contorno corporal': 'Massagem Modeladora',
+                    'Renovar a pele e remover cravos': 'Limpeza de Pele'
+                };
+                openBookingModal(mapRec[quizAnswers.objetivo] || 'Avaliação Personalizada');
+                quizIdx = 0;
+                renderQuiz();
+            }
+        }
+
+        const daysList = ['Qualquer dia', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+        let selectedDay = 'Qualquer dia';
+        let selectedShift = 'Manhã';
+        let selectedTime = 'Qualquer horário';
+
+        function renderDaysRow() {
+            document.getElementById('bk-days-row').innerHTML = daysList.map(d => `
+                <button type="button" onclick="selectDay('${d}')" class="px-3 py-1.5 rounded-full text-xs font-semibold border cursor-pointer transition-all ${selectedDay === d ? 'bg-espresso-950 text-white border-espresso-950' : 'bg-white text-espresso-700 border-cream-300'}">${d}</button>`).join('');
+        }
+        function selectDay(d) { selectedDay = d; renderDaysRow(); }
+
+        function selectShift(s) {
+            selectedShift = s;
+            selectedTime = 'Qualquer horário';
+            document.getElementById('bk-selected-time-label').textContent = selectedTime;
+            ['Manhã', 'Tarde', 'Sábado'].forEach(k => {
+                const el = document.getElementById(`shift-${k}`);
+                if (!el) return;
+                el.className = k === s
+                    ? 'py-2 rounded-xl border border-espresso-950 bg-espresso-950 text-white text-xs font-semibold cursor-pointer'
+                    : 'py-2 rounded-xl border border-cream-300 bg-white text-espresso-700 text-xs font-semibold cursor-pointer';
+            });
+            renderTimesGrid();
+        }
+
+        function renderTimesGrid() {
+            const list = (siteConfig.schedule && siteConfig.schedule[selectedShift]) || [];
+            document.getElementById('bk-times-grid').innerHTML = list.map(t => `
+                <button type="button" onclick="selectTime('${t}')" class="py-2 rounded-xl border text-xs font-semibold cursor-pointer transition-all ${selectedTime === t ? 'accent-bg text-white border-transparent' : 'bg-white text-espresso-950 border-cream-300 hover:border-lanepink-400'}">${t}</button>`).join('');
+        }
+        function selectTime(t) { selectedTime = t; document.getElementById('bk-selected-time-label').textContent = t; renderTimesGrid(); }
+
+        function openBookingModal(serviceName) {
+            document.getElementById('bk-service').value = serviceName || 'Avaliação Personalizada';
+            renderDaysRow();
+            selectShift(selectedShift);
+            togglePixInfo();
+            document.getElementById('booking-modal').classList.remove('hidden');
+        }
+        function closeBookingModal() { document.getElementById('booking-modal').classList.add('hidden'); }
+
+        function confirmBooking() {
+            const service = document.getElementById('bk-service').value;
+            const name = document.getElementById('bk-name').value.trim();
+            const phone = document.getElementById('bk-phone').value.trim();
+            const payment = (document.querySelector('input[name="bk-payment"]:checked') || {}).value || 'Pix';
+            const obs = document.getElementById('bk-obs').value.trim() || 'Nenhuma';
+
+            if (!name || !phone) { alert('Por favor, informe seu nome completo e WhatsApp.'); return; }
+
+            const record = {
+                id: `loc-${Date.now()}`,
+                nome: name, telefone: phone, servicos: service,
+                dia: selectedDay, turno: selectedShift, horario: selectedTime,
+                pagamento: payment,
+                objetivo: quizAnswers.objetivo || 'Não respondido',
+                alergia: quizAnswers.alergia || 'Não informado',
+                gestante: quizAnswers.gestante || 'Não informado',
+                obs, status: 'Novo Agendamento',
+                criadoEm: new Date().toLocaleString('pt-BR')
+            };
+
+            try {
+                const list = JSON.parse(localStorage.getItem('lane_agendamentos') || '[]');
+                list.unshift(record);
+                localStorage.setItem('lane_agendamentos', JSON.stringify(list));
+            } catch (e) {}
+
+            const msg = [
+                `Olá! Gostaria de agendar na *${siteConfig.brandName} — ${siteConfig.brandSub}* ✨`,
+                ``,
+                `*Nome:* ${name}`,
+                `*WhatsApp:* ${phone}`,
+                `*Interesse:* ${service}`,
+                `*Dia preferido:* ${selectedDay}`,
+                `*Turno / Horário:* ${selectedShift} — ${selectedTime}`,
+                `*Pagamento:* ${payment}`,
+                `*Pré-avaliação:* ${record.objetivo} | Alergia: ${record.alergia} | Gestante/Pós: ${record.gestante}`,
+                `*Observação:* ${obs}`
+            ].join('\n');
+
+            closeBookingModal();
+            window.open(`https://api.whatsapp.com/send?phone=${siteConfig.whatsapp}&text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            applyConfigAndMedia();
+            filterTreatments('todos');
+            renderQuiz();
+            if (window.lucide) lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
